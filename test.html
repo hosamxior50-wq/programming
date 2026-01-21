@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> JPU تعلم البرمجة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+    .code-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: white;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+    .typing-cursor::after {
+      content: '|';
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-black text-white overflow-auto">
+  <div id="app" class="w-full min-h-full"><!-- Navigation -->
+   <nav class="fixed top-0 right-0 left-0 z-50 bg-black/90 backdrop-blur-sm border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+     <div class="flex items-center gap-2">
+      <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center"><span class="text-black font-bold text-xl">&lt;/&gt;</span>
+      </div><span id="nav-title" class="font-bold text-xl">Code</span>
+     </div>
+     <div class="flex gap-8"><button onclick="showPage('home')" class="nav-link text-white/80 hover:text-white">الرئيسية</button> <button onclick="showPage('words')" class="nav-link text-white/80 hover:text-white">المصطلحات</button> <button onclick="showPage('video')" class="nav-link text-white/80 hover:text-white">الشرح</button> <button onclick="showPage('code')" class="nav-link text-white/80 hover:text-white">أكواد</button>
+     </div>
+    </div>
+   </nav><!-- Home Page -->
+   <div id="page-home" class="page"><!-- Hero Section -->
+    <section class="min-h-screen bg-black flex items-center justify-center relative overflow-hidden pt-16"><!-- Background Pattern -->
+     <div class="absolute inset-0 opacity-5">
+      <div class="absolute top-20 right-20 text-6xl code-font text-white">
+       function()
+      </div>
+      <div class="absolute top-40 left-32 text-4xl code-font text-white">
+       {code}
+      </div>
+      <div class="absolute bottom-32 right-40 text-5xl code-font text-white">
+       &lt;html&gt;
+      </div>
+      <div class="absolute bottom-20 left-20 text-3xl code-font text-white">
+       console.log()
+      </div>
+      <div class="absolute top-60 right-1/3 text-4xl code-font text-white">
+       import
+      </div>
+      <div class="absolute bottom-40 left-1/3 text-5xl code-font text-white">
+       return
+      </div>
+     </div>
+     <div class="text-center px-6 relative z-10">
+      <div class="opacity-0 animate-fade-in delay-1">
+       <div class="inline-block px-4 py-2 border border-white/30 rounded-full text-sm mb-8 text-white/70">
+        🚀 ابدأ رحلتك في عالم البرمجة
+       </div>
+      </div>
+      <h1 id="welcome-text" class="text-6xl md:text-8xl font-black mb-6 opacity-0 animate-fade-in delay-2">Welcome Hosam</h1>
+      <p class="text-xl md:text-2xl text-white/60 mb-12 max-w-2xl mx-auto opacity-0 animate-fade-in delay-3">تعلم البرمجة بأسلوب بسيط ومختصر <br><span class="code-font text-white/40 text-lg">Write Code. Build Dreams.</span></p>
+      <div class="flex gap-4 justify-center opacity-0 animate-fade-in delay-4"><button onclick="showPage('words')" class="px-8 py-4 bg-white text-black font-bold rounded-xl hover:bg-white/90 transition-all hover:scale-105"> ابدأ التعلم </button> <button onclick="showPage('video')" class="px-8 py-4 border-2 border-white/30 rounded-xl hover:border-white hover:bg-white/5 transition-all"> شاهد الشرح </button>
+      </div>
+     </div><!-- Scroll Indicator -->
+     <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+      <svg class="w-6 h-6 text-white/50" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+     </div>
+    </section><!-- Features Section -->
+    <section class="py-20 bg-gradient-to-b from-black to-neutral-900">
+     <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-16">لماذا تتعلم معنا؟</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+       <div class="card-hover bg-white/5 border border-white/10 rounded-2xl p-8 text-center">
+        <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-6"><span class="text-3xl">⚡</span>
+        </div>
+        <h3 class="text-xl font-bold mb-3">شرح مختصر</h3>
+        <p class="text-white/60">أكواد قصيرة وواضحة بدون تعقيد</p>
+       </div>
+       <div class="card-hover bg-white/5 border border-white/10 rounded-2xl p-8 text-center">
+        <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-6"><span class="text-3xl">📚</span>
+        </div>
+        <h3 class="text-xl font-bold mb-3">مصطلحات مترجمة</h3>
+        <p class="text-white/60">كل مصطلح بالإنجليزي مع ترجمته</p>
+       </div>
+       <div class="card-hover bg-white/5 border border-white/10 rounded-2xl p-8 text-center">
+        <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-6"><span class="text-3xl">🎬</span>
+        </div>
+        <h3 class="text-xl font-bold mb-3">فيديوهات تعليمية</h3>
+        <p class="text-white/60">شروحات مرئية سهلة الفهم</p>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Words Page -->
+   <div id="page-words" class="page hidden pt-24 pb-16 min-h-screen bg-black">
+    <div class="max-w-4xl mx-auto px-6">
+     <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold mb-4">📖 مصطلحات البرمجة</h1>
+      <p class="text-white/60">الكلمات الأساسية التي تحتاجها في رحلتك</p>
+     </div><!-- Search -->
+     <div class="relative mb-10"><input type="text" id="search-input" placeholder="ابحث عن مصطلح..." class="w-full bg-white/5 border border-white/20 rounded-xl px-6 py-4 text-white placeholder-white/40 focus:outline-none focus:border-white/50" oninput="filterWords()">
+      <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+     </div><!-- Words Grid -->
+     <div id="words-container" class="grid gap-4"><!-- Words will be inserted here -->
+     </div>
+    </div>
+   </div><!-- Video Page -->
+   <div id="page-video" class="page hidden pt-24 pb-16 min-h-screen bg-black">
+    <div class="max-w-4xl mx-auto px-6">
+     <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold mb-4">🎬 شرح الفيديو</h1>
+      <p class="text-white/60">شاهد وتعلم خطوة بخطوة</p>
+     </div><!-- Video Container -->
+     <div class="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+      <div class="aspect-video"><iframe width="100%" height="100%" src="https://www.youtube.com/embed/Pwatx1n1Ws0" title="شرح البرمجة" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"> </iframe>
+      </div>
+      <div class="p-6">
+       <h3 class="text-xl font-bold mb-2">درس تعليمي في البرمجة</h3>
+       <p class="text-white/60">شاهد هذا الفيديو لفهم الأساسيات بشكل عملي</p>
+      </div>
+     </div><!-- Tips -->
+     <div class="mt-10 grid md:grid-cols-2 gap-4">
+      <div class="bg-white/5 border border-white/10 rounded-xl p-6">
+       <div class="flex items-center gap-3 mb-3"><span class="text-2xl">💡</span>
+        <h4 class="font-bold">نصيحة</h4>
+       </div>
+       <p class="text-white/60 text-sm">طبّق ما تتعلمه مباشرة بعد المشاهدة</p>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-xl p-6">
+       <div class="flex items-center gap-3 mb-3"><span class="text-2xl">🔄</span>
+        <h4 class="font-bold">كرر</h4>
+       </div>
+       <p class="text-white/60 text-sm">أعد مشاهدة الأجزاء الصعبة أكثر من مرة</p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Code Page -->
+   <div id="page-code" class="page hidden pt-24 pb-16 min-h-screen bg-black">
+    <div class="max-w-4xl mx-auto px-6">
+     <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold mb-4">💻 أمثلة أكواد</h1>
+      <p class="text-white/60">أكواد مختصرة وسهلة الفهم</p>
+     </div>
+     <div class="space-y-6" id="code-examples"><!-- Code examples will be inserted here -->
+     </div>
+    </div>
+   </div><!-- Footer -->
+   <footer class="bg-neutral-900 border-t border-white/10 py-8">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+     <p class="text-white/40 text-sm">صُنع بـ ❤️ لمحبي البرمجة</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Configuration
+    const defaultConfig = {
+      welcome_name: 'حسام',
+      site_title: 'Code',
+      primary_color: '#000000',
+      secondary_color: '#ffffff',
+      text_color: '#ffffff'
+    };
+
+    let config = { ...defaultConfig };
+
+    // Programming Words Data
+    const programmingWords = [
+      { en: 'Variable', ar: 'متغير', desc: 'حاوية لتخزين البيانات' },
+      { en: 'Function', ar: 'دالة', desc: 'كتلة من الكود قابلة لإعادة الاستخدام' },
+      { en: 'Array', ar: 'مصفوفة', desc: 'قائمة من العناصر' },
+      { en: 'Object', ar: 'كائن', desc: 'مجموعة من الخصائص والقيم' },
+      { en: 'Loop', ar: 'حلقة تكرار', desc: 'تكرار الكود عدة مرات' },
+      { en: 'Condition', ar: 'شرط', desc: 'التحقق من صحة شيء معين' },
+      { en: 'String', ar: 'نص', desc: 'سلسلة من الأحرف' },
+      { en: 'Number', ar: 'رقم', desc: 'قيمة رقمية' },
+      { en: 'Boolean', ar: 'منطقي', desc: 'صحيح أو خطأ' },
+      { en: 'Class', ar: 'صنف', desc: 'قالب لإنشاء الكائنات' },
+      { en: 'Method', ar: 'طريقة', desc: 'دالة داخل كائن' },
+      { en: 'Parameter', ar: 'معامل', desc: 'قيمة تُمرر للدالة' },
+      { en: 'Return', ar: 'إرجاع', desc: 'إعادة قيمة من الدالة' },
+      { en: 'Console', ar: 'وحدة التحكم', desc: 'أداة لعرض المخرجات' },
+      { en: 'Debug', ar: 'تصحيح', desc: 'إيجاد وإصلاح الأخطاء' },
+      { en: 'Syntax', ar: 'صياغة', desc: 'قواعد كتابة الكود' },
+      { en: 'Error', ar: 'خطأ', desc: 'مشكلة في الكود' },
+      { en: 'API', ar: 'واجهة برمجية', desc: 'طريقة للتواصل بين البرامج' },
+      { en: 'Database', ar: 'قاعدة بيانات', desc: 'مكان تخزين البيانات' },
+      { en: 'Framework', ar: 'إطار عمل', desc: 'أدوات جاهزة للتطوير' }
+    ];
+
+    // Code Examples
+    const codeExamples = [
+      {
+        title: 'طباعة نص',
+        lang: 'JavaScript',
+        code: 'console.log("مرحباً بالعالم!");'
+      },
+      {
+        title: 'إنشاء متغير',
+        lang: 'JavaScript',
+        code: 'let name = "حسام";\nlet age = 25;'
+      },
+      {
+        title: 'دالة بسيطة',
+        lang: 'JavaScript',
+        code: 'function sayHello(name) {\n  return "مرحباً " + name;\n}'
+      },
+      {
+        title: 'حلقة تكرار',
+        lang: 'JavaScript',
+        code: 'for (let i = 0; i < 5; i++) {\n  console.log(i);\n}'
+      },
+      {
+        title: 'شرط',
+        lang: 'JavaScript',
+        code: 'if (age >= 18) {\n  console.log("بالغ");\n} else {\n  console.log("قاصر");\n}'
+      },
+      {
+        title: 'مصفوفة',
+        lang: 'JavaScript',
+        code: 'let fruits = ["تفاح", "موز", "برتقال"];\nconsole.log(fruits[0]);'
+      }
+    ];
+
+    // Render Words
+    function renderWords(words) {
+      const container = document.getElementById('words-container');
+      container.innerHTML = words.map((word, index) => `
+        <div class="card-hover bg-white/5 border border-white/10 rounded-xl p-5 flex items-center gap-6" style="animation-delay: ${index * 0.05}s">
+          <div class="flex-1">
+            <div class="flex items-center gap-4 mb-2">
+              <span class="code-font text-xl font-bold text-white">${word.en}</span>
+              <span class="text-white/30">←</span>
+              <span class="text-xl font-bold text-white/80">${word.ar}</span>
+            </div>
+            <p class="text-white/50 text-sm">${word.desc}</p>
+          </div>
+          <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center">
+            <span class="code-font text-white/60 text-sm">${word.en.charAt(0)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Code Examples
+    function renderCodeExamples() {
+      const container = document.getElementById('code-examples');
+      container.innerHTML = codeExamples.map(example => `
+        <div class="bg-white/5 border border-white/10 rounded-xl overflow-hidden card-hover">
+          <div class="flex items-center justify-between px-5 py-3 bg-white/5 border-b border-white/10">
+            <span class="font-bold">${example.title}</span>
+            <span class="code-font text-xs text-white/40 px-2 py-1 bg-white/10 rounded">${example.lang}</span>
+          </div>
+          <pre class="p-5 overflow-x-auto"><code class="code-font text-sm text-green-400">${example.code}</code></pre>
+        </div>
+      `).join('');
+    }
+
+    // Filter Words
+    function filterWords() {
+      const query = document.getElementById('search-input').value.toLowerCase();
+      const filtered = programmingWords.filter(word => 
+        word.en.toLowerCase().includes(query) || 
+        word.ar.includes(query) ||
+        word.desc.includes(query)
+      );
+      renderWords(filtered);
+    }
+
+    // Page Navigation
+    function showPage(pageName) {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.add('hidden');
+      });
+      document.getElementById('page-' + pageName).classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    // Update UI based on config
+    async function onConfigChange(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+      
+      document.getElementById('welcome-text').textContent = 'مرحباً ' + (config.welcome_name || defaultConfig.welcome_name);
+      document.getElementById('nav-title').textContent = config.site_title || defaultConfig.site_title;
+    }
+
+    // Element SDK Integration
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (cfg) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['welcome_name', cfg.welcome_name || defaultConfig.welcome_name],
+          ['site_title', cfg.site_title || defaultConfig.site_title]
+        ])
+      });
+    }
+
+    // Initialize
+    renderWords(programmingWords);
+    renderCodeExamples();
+    onConfigChange(config);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c13127f433dd2df',t:'MTc2ODk1OTI5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
